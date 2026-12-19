@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 ### Fixed
+- A grid cell without any wind made most of the output invalid (NaN)
 - Outdated reference figures in the tests ([#535](https://github.com/WAM2layers/WAM2layers/issues/535))
 
 ## Release v3.3.1 (2026-03-20)
