@@ -22,24 +22,15 @@ jobs:
       MPLBACKEND: Agg  # https://github.com/orgs/community/discussions/26434
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
+      - name: Set up uv and Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: "0.14.0"
           python-version: ${{ matrix.python-version }}
-      - name: Python info
-        shell: bash -l {0}
-        run: |
-          which python3
-          python3 --version
-      - name: Upgrade pip
-        run: |
-          python3 -m pip install --upgrade pip
-      - name: Install WAM2Layers
-        run: |
-          python3 -m pip install .[dev]
+      - name: Install WAM2Layers with locked dependencies
+        run: uv sync --locked --no-editable --extra dev
       - name: Run tests
-        run: |
-          python3 -m pytest --basetemp=tmp/
+        run: uv run --no-sync pytest --basetemp=tmp/
       - name: Upload test figures
         uses: actions/upload-artifact@v4
         if: always()
