@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 - Outdated reference figures in the tests ([#535](https://github.com/WAM2layers/WAM2layers/issues/535))
+- With periodic boundaries, the vertical flux was not periodic. This changes the results of global runs slightly near the edge of the grid
 
 ## Release v3.3.1 (2026-03-20)
 
