@@ -26,7 +26,7 @@ should have settings on the date range for which you want to run the
 preprocessing, and also about the location where the raw data are stored and
 what filename pattern they follow. For more information, see [](./config) or
 have a look at the example config file
-[here](https://github.com/WAM2layers/WAM2layers/blob/main/example-config.yaml).
+[here](https://github.com/WAM2layers/WAM2layers/blob/main/example_config.yaml).
 
 ### ARCO-ERA5
 
@@ -53,7 +53,7 @@ the entire globe once.
 #### Configuration
 
 The configuration for ARCO-ERA5 data is largely the same as for ERA5 data.
-You can base your configuration file off the [ERA5 example config](https://github.com/WAM2layers/WAM2layers/blob/main/example-config.yaml).
+You can base your configuration file off the [ERA5 example config](https://github.com/WAM2layers/WAM2layers/blob/main/example_config.yaml).
 
 However, there are three differences.
 The `filename_template` config entry is not used by the ARCO-ERA5 preprocessor
@@ -95,7 +95,7 @@ that can also be used, you can use tools like ESMValTool and our [ESGF searcher]
 
 #### Configuration
 The configuration for ARCO-ERA5 data is largely the same as for ERA5 data.
-You can base your configuration file off the [ERA5 example config](https://github.com/WAM2layers/WAM2layers/blob/main/example-config.yaml).
+You can base your configuration file off the [ERA5 example config](https://github.com/WAM2layers/WAM2layers/blob/main/example_config.yaml).
 
 However, for CMIP6 data you can format the 'preprocessing' section of the
 config file in the following way (note that the pressure levels can differ between
@@ -150,7 +150,7 @@ This pre-processed dataset adheres to the following requirements:
 - Precipitation and evaporation should both be positive
 - The states (`s_upper` and `s_lower`) should be positive as well
 - States are given in units of "kg m-2", fluxes in "kg m-1 s-1"
-- `evap` and `precip` are given in units of "kg m-2 s-2"
+- `evap` and `precip` are given in units of "kg m-2 s-1"
 - Latitude should be decreasing, time and longitude increasing.
 - Longitude values are between -180 and 180 degrees.
 
