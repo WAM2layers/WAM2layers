@@ -39,6 +39,9 @@ In WAM2Layers code, these equations are solved for one upper and one lower layer
 layer). The evaporation term is used for the lower layer only, while the
 precipitation contribution is distributed across the two layers.
 
+Solving these equations on a grid also smears out the moisture a little. The page about
+[numerical diffusion](./numerical_diffusion.md) shows how much.
+
 ## Sensitivity analysis time and vertical resolution
 In WAM2layers (and in most other moisture tracking mdodels) several settings are
 optional regarding resolutions in time and space. 

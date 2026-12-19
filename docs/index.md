@@ -23,6 +23,7 @@ with configuration script that can be edited in your favorite editor.
 :hidden:
 self
 theory
+numerical_diffusion
 quickstart
 userguide/index
 develop
