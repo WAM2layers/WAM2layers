@@ -10,6 +10,7 @@ import xarray as xr
 from click.testing import CliRunner
 from matplotlib import pyplot as plt
 
+from wam2layers.analysis.visualization import _plot_output, get_projection
 from wam2layers.cli import cli
 from wam2layers.config import Config
 
@@ -402,6 +403,27 @@ class TestVisualize:
     @pytest.fixture(autouse=True)
     def run_visualize(self, visualize_backward, visualize_forward):
         pass
+
+    @pytest.mark.parametrize(
+        "config_fixture, variables",
+        [
+            ("test_config_backward", ["e_track"]),
+            ("test_config_forward", ["p_track_upper", "p_track_lower"]),
+        ],
+    )
+    def test_figure_shows_sum_of_all_output(self, request, config_fixture, variables):
+        config = Config.from_yaml(request.getfixturevalue(config_fixture))
+        ax = plt.figure().add_subplot(projection=get_projection())
+        _plot_output(config, ax)
+
+        expected = sum(
+            xr.open_dataset(file)[var].squeeze().values
+            for file in config.output_folder.glob("*track_*.nc")
+            for var in variables
+        )
+        numpy.testing.assert_allclose(
+            ax.collections[0].get_array(), expected, rtol=1e-5
+        )
 
     def test_visualize_forward(self, output_dir_forwardtrack: Path):
         output_path = output_dir_forwardtrack / "figures" / "cumulative_sources.png"

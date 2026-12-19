@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 - Outdated reference figures in the tests ([#535](https://github.com/WAM2layers/WAM2layers/issues/535))
+- The figure of the output left out the last period of the simulation
 
 ## Release v3.3.1 (2026-03-20)
 
