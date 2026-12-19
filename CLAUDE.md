@@ -61,3 +61,17 @@ wam2layers visualize output config-eiffel.yaml
 `tests/test_workflow.py` runs the CLI through session-scoped fixtures and compares results with `tests/test_data/verify_output/` (rtol 1e-5). On a mismatch, the failure message gives the `cp` command to update the reference data; only do that when the numerical change is intended.
 
 The `TestVisualize` image comparisons are sensitive to the environment: with some dependency versions they fail only because the colorbar label differs (`e_track` instead of the long name and units). Compare the images before assuming a regression.
+
+## Working towards upstream
+
+Work is prepared in a fork (`Peter9192/WAM2layers`) and goes to `WAM2layers/WAM2layers` in small PRs. `PLAN.md` lists what comes next.
+
+- `main` mirrors upstream; never commit to it or merge fork PRs into it.
+- `develop` (fork only) starts with this file and `PLAN.md`, and collects batches of work so they can be used together before upstream has them. Never open an upstream PR from `develop`: it would include these two files.
+- Start each batch on its own branch from `main`, or from the batch it depends on. Merge it into `develop` and open the upstream PR from the batch branch.
+- Upstream only allows squash merging, so one PR becomes one commit there. Give each PR one purpose that fits in its title, and split anything whose separate steps should stay visible.
+- After upstream merges a batch: sync `main`, merge `main` into `develop`, and move batches that were built on it with `git rebase --onto main <merged-branch> <next-branch>`.
+- Let contributors' own PRs be merged instead of copying their commits into ours. If CI fails for another reason, fix that in a separate PR first, then update their branch from `main`.
+- The core maintainers have little time: keep PRs quick to review and add no recurring chores.
+- Opening, changing or merging anything upstream, or pushing to a contributor's branch, needs explicit approval.
+- CI only runs on PRs to `main`. To test a branch on GitHub, open a PR to `main` inside the fork and close it without merging.
