@@ -24,20 +24,27 @@
 
 ## v3.x: no breaking changes, in this order
 
-**Green CI** (#535): [open upstream](https://github.com/WAM2layers/WAM2layers/pull/540)
-- Only updates the two reference figures. Once merged, update the branch of PR #536 (xarray deprecations) from `main` and merge that PR itself.
+**Green CI** (#535): done, merged upstream as #540, followed by #536 (xarray deprecations).
 
-**Low-maintenance CI**: [ready in the fork](https://github.com/Peter9192/WAM2layers/pull/2), builds on Green CI
+**Low-maintenance CI**: [ready in the fork](https://github.com/Peter9192/WAM2layers/pull/2) and merged into `develop`; not upstream yet
 - CI installs exact versions from `uv.lock`, and actions are pinned to commit hashes. Dependabot updates both every quarter.
 - A separate monthly test uses the newest dependencies and opens an issue if it fails, so nobody has to watch it.
 - The developer guide describes the routine: at most an hour a month and an afternoon per quarter. Skipping a round breaks nothing.
 
 **Clean development setup**
-- `uv sync --extra dev` creates a fresh `.venv` for this checkout. Your current install points to your other clone, so tests here silently run the wrong code. Document this as the standard setup; plain pip keeps working. Your uv (0.5.11) is old, so update it first.
+- `uv sync --extra dev` creates a fresh `.venv` for this checkout. Your current install points to your other clone, so tests here silently run the wrong code. Document this as the standard setup; plain pip keeps working.
 - Linters, my proposal: **ruff only**, replacing black, isort and flake8. One tool, one short section in `pyproject.toml`.
 - pre-commit stays, but only as the way to run ruff: the same pinned version locally (optional) and in CI (required).
 - I tried it: the formatter changes about 30 lines in 4 files, and basic lint rules give 24 findings. One formatting commit, one for lint fixes.
 - Drop mypy from the dev tools for now: it reports 21 errors and nobody runs it. Reconsider after "One simulation object".
+
+**Docs and examples that work**
+I checked the docs. Most links work, but following the instructions literally fails in several places:
+- **Quickstart:** `wam2layers download` gets its data from the 4TU OPeNDAP server, which refused my connections on two occasions. Check whether that is the server or my network. If it is the server, look for a plain HTTP download.
+- **Interactive example:** fails with an `AttributeError`, because `import wam2layers` doesn't load `wam2layers.tracking`.
+- **Small errors:** links to `example-config.yaml` (it is `example_config.yaml`), `pip install wam2layers=3.2.2` (needs `==`), evaporation and rain in "kg m-2 s-2" (should be s-1), config names in the quickstart, and the section on the command line in `develop.md`, which describes code that is gone.
+- Run both example cases from start to finish as a new user would, and fix what fails.
+- Let the monthly test also check the links, so this stays correct without anyone watching.
 
 **Vertical flux fix** (#539)
 - Apply the division by cell area only to the divergence (two expressions), add the single-column test from the issue, and update the reference data.
@@ -68,6 +75,8 @@ I tried your idea of tracking forward and then backward, in a throwaway script:
 - First move numpy conversion, logging and file writing out of the numerics, then merge. Small steps, with identical results after each commit.
 - On top, one small class that holds only config, time and state:
   `sim = Simulation(config)`, `sim.step()`, `sim.run()`, with the current fields available for plotting.
+- The command line stays the main way to use the model, and the one we support and document first. `Simulation` is the same thing with more control, so it needs no second set of features.
+- Once it is stable, add one docs page that explains how the model works by stepping through a small simulation, using the test data in the repository. It replaces the interactive example and the "Idea" box, and is run when the docs are built, so it can't go out of date unnoticed.
 - The command line becomes `Simulation(config).run()`, replacing both `run_experiment` functions.
 - `sim.step(backward=True)` is possible, but reversing halfway only makes sense for pure transport. With rain and evaporation, the tracked water means something different in each direction: "came from A" or "will rain in B".
 
