@@ -329,7 +329,7 @@ files/folders:
 The repository is set up to synchronize with Zenodo ([more
 info](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content))
 and ReadTheDocs ([more
-info](https://docs.readthedocs.io/en/stable/connected-accounts.html)). Zenodo is
+info](https://docs.readthedocs.com/platform/stable/intro/add-project.html)). Zenodo is
 used to get a DOI to make the software citable. Every release will get its own
 DOI, and there is also a "concept DOI" that applies to all versions. ReadTheDocs
 automatically builds and hosts this documentation site.
