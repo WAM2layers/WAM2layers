@@ -17,16 +17,15 @@
 - **Simulation:** the only place that knows about time, config, logging and output.
 
 ## How we work
-- Each PR has one purpose that fits in its title. The core maintainers have little time, so keep PRs quick to review and add no recurring chores.
-- The fork's `main` mirrors upstream. Each batch is one short branch of atomic commits that passes all tests, reviewed in the fork and then sent upstream as one PR, merged without squashing.
-- The next batch builds on the previous one while that is in review, with at most two waiting upstream. No `v4` branch until "Zarr and new config".
+- The branches and the route to upstream are described in `CLAUDE.md`, under "Working towards upstream". In short: one batch is one branch is one small upstream PR, which is squashed into one commit. `develop` in the fork collects the batches.
+- Have at most two batches waiting upstream. No `v4` branch until "Zarr and new config".
 - Explore uncertain ideas in a throwaway script first; only commit code once we know the path works and stays clean.
 - Commits either keep results identical or change them on purpose, never both.
 
 ## v3.x: no breaking changes, in this order
 
-**Green CI** (#535): [ready in the fork](https://github.com/Peter9192/WAM2layers/pull/1)
-- Only updates the two reference figures and takes over PR #536 (xarray deprecations).
+**Green CI** (#535): [open upstream](https://github.com/WAM2layers/WAM2layers/pull/540)
+- Only updates the two reference figures. Once merged, update the branch of PR #536 (xarray deprecations) from `main` and merge that PR itself.
 
 **Low-maintenance CI**: [ready in the fork](https://github.com/Peter9192/WAM2layers/pull/2), builds on Green CI
 - CI installs exact versions from `uv.lock`, and actions are pinned to commit hashes. Dependabot updates both every quarter.
@@ -64,6 +63,7 @@ I tried your idea of tracking forward and then backward, in a throwaway script:
 - Try this in a short script against the 4TU server first; I couldn't connect to it today. If the server itself is the problem, stop, and recommend downloading first; then fix the cropping there (#513).
 
 **One simulation object** (#361, #260)
+- Send this as several small PRs, so that the steps with identical results stay visible upstream.
 - The two directions are nearly the same calculation: backward flips the fluxes and swaps source and sink. Forward, evaporation is the source and rain the sink; backward, the reverse. So one `step` function can serve both, given source, sink and the sign of time.
 - First move numpy conversion, logging and file writing out of the numerics, then merge. Small steps, with identical results after each commit.
 - On top, one small class that holds only config, time and state:
@@ -93,7 +93,7 @@ I tried your idea of tracking forward and then backward, in a throwaway script:
 Rust backend, dask decomposition, native healpix solver, second numerical scheme (#262), age and distance tracking (#306). "One simulation object" should make most of these possible, but we add no code in advance for them.
 
 ## Questions for you
-1. Will the core team merge without squashing, and who can review a batch now and then? The pace should follow their time, not ours.
+1. Who can review a batch now and then? The pace should follow their time, not ours.
 2. The vertical flux fix and some known bugs change results. Is that acceptable in v3.x releases with a clear changelog entry (my assumption)?
 3. Should "Pluggable input data" or "Faster solver" come first? They are independent.
 4. Is the core team fine with uv and ruff as the standard tools? Both affect every contributor.
