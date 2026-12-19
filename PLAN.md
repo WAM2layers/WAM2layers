@@ -85,6 +85,7 @@ I tried your idea of tracking forward and then backward, in a throwaway script:
 
 **Zarr and new config**
 - Zarr for intermediate data and output, replacing `xarray_append.py`, with one store per run that can be opened during the run for monitoring. Config in sections. Published netCDF and OPeNDAP input stays readable.
+- Before release, go through all skills in [rseng-agent-skills](https://github.com/fdiblen/rseng-agent-skills) (so far we read five of the 67) and run its read-only `rseng-check` audit, without installing the pack. Adopt only what fits our code style rules.
 - Before release: rerun the v3 paper cases, write a migration guide, and have others try a release candidate.
 
 ## Later, only if needed
