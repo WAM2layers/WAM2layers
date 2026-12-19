@@ -17,6 +17,7 @@
 - **Simulation:** the only place that knows about time, config, logging and output.
 
 ## How we work
+- Each PR has one purpose that fits in its title. The core maintainers have little time, so keep PRs quick to review and add no recurring chores.
 - The fork's `main` mirrors upstream. Each batch is one short branch of atomic commits that passes all tests, reviewed in the fork and then sent upstream as one PR, merged without squashing.
 - The next batch builds on the previous one while that is in review, with at most two waiting upstream. No `v4` branch until "Zarr and new config".
 - Explore uncertain ideas in a throwaway script first; only commit code once we know the path works and stays clean.
@@ -24,13 +25,13 @@
 
 ## v3.x: no breaking changes, in this order
 
-**Green CI** (#535)
-- Pin first: commit a `uv.lock` (exact versions with hashes) and let CI install with `uv sync --locked --extra dev`. `pip install wam2layers` stays unpinned for users.
-- Pin every GitHub Action to a full commit hash, with the version in a comment (`uses: actions/checkout@<hash>  # v4.x.y`). Tags like `@v4` can be moved to malicious code. This matters most in `publish.yaml`, which can release to PyPI. Give the test workflow read-only permissions.
-- Let Dependabot propose monthly updates of both the actions and `uv.lock`, so pinned doesn't become outdated.
-- Then replace the two reference figures, generated from that lockfile. With the newest packages only these two tests fail; the maps look the same, the differences I see are small shifts in text and lines. The lockfile gives Python 3.11 an older xarray than 3.12 and 3.13, so check all three in your fork's CI.
-- The lockfile hides problems with newer dependencies, which users do get through pip. So add a **separate weekly workflow** that runs the same tests with the newest versions (`uv sync --upgrade --extra dev`). It never blocks a PR; a failure there means "a dependency changed", a failure in normal CI means "we broke something".
-- Last commit: take over PR #536 (xarray deprecations).
+**Green CI** (#535): [ready in the fork](https://github.com/Peter9192/WAM2layers/pull/1)
+- Only updates the two reference figures and takes over PR #536 (xarray deprecations).
+
+**Low-maintenance CI**: [ready in the fork](https://github.com/Peter9192/WAM2layers/pull/2), builds on Green CI
+- CI installs exact versions from `uv.lock`, and actions are pinned to commit hashes. Dependabot updates both every quarter.
+- A separate monthly test uses the newest dependencies and opens an issue if it fails, so nobody has to watch it.
+- The developer guide describes the routine: at most an hour a month and an afternoon per quarter. Skipping a round breaks nothing.
 
 **Clean development setup**
 - `uv sync --extra dev` creates a fresh `.venv` for this checkout. Your current install points to your other clone, so tests here silently run the wrong code. Document this as the standard setup; plain pip keeps working. Your uv (0.5.11) is old, so update it first.
@@ -92,7 +93,7 @@ I tried your idea of tracking forward and then backward, in a throwaway script:
 Rust backend, dask decomposition, native healpix solver, second numerical scheme (#262), age and distance tracking (#306). "One simulation object" should make most of these possible, but we add no code in advance for them.
 
 ## Questions for you
-1. Will the core team merge without squashing, and who can review a batch every week or two?
+1. Will the core team merge without squashing, and who can review a batch now and then? The pace should follow their time, not ours.
 2. The vertical flux fix and some known bugs change results. Is that acceptable in v3.x releases with a clear changelog entry (my assumption)?
 3. Should "Pluggable input data" or "Faster solver" come first? They are independent.
 4. Is the core team fine with uv and ruff as the standard tools? Both affect every contributor.
