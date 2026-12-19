@@ -233,6 +233,59 @@ These instructions are intended for core developers.
 - Follow the steps in this issue template
 - After the release close the associated issue
 
+### Routine maintenance
+
+Most changes to WAM2layers start with an idea or a bug report, and follow the
+workflow described above. But even if nobody touches our code, the world around
+it changes: WAM2layers depends on packages such as xarray and matplotlib, and a
+new version of those may behave differently. Routine maintenance means keeping up
+with these changes. This section is mainly intended for core developers.
+
+We have automated most of this work, with three tools:
+
+- **A lockfile.** The file `uv.lock` lists the exact version of every package
+  that we use in our automatic tests. It is managed by
+  [uv](https://docs.astral.sh/uv/). Thanks to this file, the tests on a pull
+  request only fail because of changes in that pull request, and not because
+  some package was updated that day. It does not affect users: with `pip install
+  wam2layers` they still get the newest versions.
+- **Dependabot.** We have configured a tool called
+  [Dependabot](https://docs.github.com/en/code-security/dependabot) that checks
+  every quarter whether there are new versions of the packages in the lockfile,
+  and of the GitHub Actions that run our tests and publish our releases. If so, it
+  opens a pull request to update them. The tests run on these pull requests like
+  on any other, so you can see whether the update is safe to merge.
+- **A monthly test with the newest packages.** Because users do get the newest
+  versions, we want to know when these cause problems. Therefore, we have
+  configured a GitHub Actions workflow that runs our tests with the newest
+  versions on the first day of every month. If the tests fail, it automatically
+  opens an issue called "Tests fail with the newest dependencies".
+
+This means that you don't need to keep an eye on anything. We aim to spend at most
+an hour per month on routine maintenance, and an afternoon every quarter. It is no
+disaster to skip a round.
+
+Once a month, have a look at the new issues and pull requests. If there is an issue
+about failing tests, follow the link to see what went wrong. Sometimes it is
+harmless, for example when the text in a figure has moved a little. That can wait.
+But if the model crashes or gives different results, our users are affected as
+well, so try to fix it soon.
+
+Once every quarter, take some more time to catch up:
+
+- Review and merge the pull requests from Dependabot
+- Fix the remaining problems with the newest packages. You can reproduce them on
+  your own computer with `uv sync --upgrade --extra dev`, followed by `uv run pytest`
+- Check that the [monthly
+  test](https://github.com/WAM2layers/WAM2layers/actions/workflows/newest-dependencies.yaml)
+  is still active. GitHub switches it off when there has been no activity in the
+  repository for 60 days, but you can simply enable it again
+- If the changelog lists unreleased changes, consider [making a
+  release](#making-a-release)
+
+If you run into something that takes more time, open an issue for it, so that it
+can be planned like any other change.
+
 ## The inner workings of WAM2layers
 
 In this section we'll briefly go over some of the key insights required to
