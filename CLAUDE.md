@@ -68,9 +68,10 @@ Work is prepared in a fork (`Peter9192/WAM2layers`) and goes to `WAM2layers/WAM2
 
 - `main` mirrors upstream; never commit to it or merge fork PRs into it.
 - `develop` (fork only) starts with this file and `PLAN.md`, and collects batches of work so they can be used together before upstream has them. Never open an upstream PR from `develop`: it would include these two files.
-- Start each batch on its own branch from `main`, or from the batch it depends on. Merge it into `develop` and open the upstream PR from the batch branch.
+- Start each batch on its own branch from `develop`, so it can build on batches that are already there, and merge it back when it is ready.
+- To send a batch upstream, first copy it onto `main`, which leaves out `CLAUDE.md`, `PLAN.md` and the other batches: `git switch -c <batch>-upstream <batch>`, then `git rebase --onto main <commit where the batch started>`. Run the tests again there. A batch that needs another one has to wait until that one is upstream.
 - Upstream only allows squash merging, so one PR becomes one commit there. Give each PR one purpose that fits in its title, and split anything whose separate steps should stay visible.
-- After upstream merges a batch: sync `main`, merge `main` into `develop`, and move batches that were built on it with `git rebase --onto main <merged-branch> <next-branch>`.
+- After upstream merges a batch: sync `main` and merge it into `develop`.
 - Let contributors' own PRs be merged instead of copying their commits into ours. If CI fails for another reason, fix that in a separate PR first, then update their branch from `main`.
 - The core maintainers have little time: keep PRs quick to review and add no recurring chores.
 - Opening, changing or merging anything upstream, or pushing to a contributor's branch, needs explicit approval.
