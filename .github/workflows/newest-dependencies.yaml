@@ -1,0 +1,45 @@
+name: Test newest dependencies
+
+# The regular tests use uv.lock. A failure here means that a new release of a
+# dependency causes problems, which users installing with pip will also see.
+# It opens an issue, so there is no need to check the results by hand.
+on:
+  schedule:
+    - cron: "0 5 1 * *"  # first day of the month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          python-version: "3.13"
+      - run: uv sync --upgrade --no-editable --extra dev
+      - run: uv pip list
+      - run: uv run --no-sync pytest
+
+  # Separate job, so that newly released packages never run with write access
+  report:
+    needs: test
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue, unless there already is one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Tests fail with the newest dependencies
+          BODY: "See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} and the section on maintenance in the developer guide."
+        run: |
+          gh issue list --search "in:title $TITLE" --json number --jq '.[].number' | grep -q . ||
+          gh issue create --title "$TITLE" --body "$BODY"
