@@ -23,14 +23,14 @@ keywords = [
   "moisture recycling",
   "moisture tracking",
 ]
-requires-python = ">=3.11, <3.14"
+requires-python = ">=3.12"  # no upper limit: pip would install an old release instead
 
 dependencies = [
     "numpy",
     "pyyaml",
     "scipy",
     "pandas",
-    "xarray",
+    "xarray>=2025.1.1",
     "netcdf4",
     "cftime",
     "scipy",
