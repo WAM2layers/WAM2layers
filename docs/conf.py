@@ -17,6 +17,10 @@ myst_enable_extensions = ["dollarmath"]
 
 html_logo = "_static/WAM_logo_v3.png"
 
+# a page with code that fails should not be published
+nb_execution_raise_on_error = True
+nb_execution_timeout = 120  # seconds; Read the Docs is slower than your own computer
+
 # specify project details
 master_doc = "index"
 project = "WAM2layers"
