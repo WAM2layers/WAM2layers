@@ -231,13 +231,14 @@ def calculate_fz(F, S0, S1, dt, kvf, periodic_x=False):
 
     # Evaluate all terms in the moisture balance execpt the unknown Fz and err
     foo_upper = (S1 - S0).s_upper + dt * (
-        divergence(F.fx_upper, F.fy_upper, periodic_x) + F.precip.values * s_rel.s_upper
-    ) / a[:, None]
+        divergence(F.fx_upper, F.fy_upper, periodic_x) / a[:, None]
+        + F.precip.values * s_rel.s_upper
+    )
     foo_lower = (S1 - S0).s_lower + dt * (
-        divergence(F.fx_lower, F.fy_lower, periodic_x)
+        divergence(F.fx_lower, F.fy_lower, periodic_x) / a[:, None]
         + F.precip.values * s_rel.s_lower
         - F.evap
-    ) / a[:, None]
+    )
 
     # compute the resulting vertical moisture flux; the vertical velocity so
     # that the new err_lower/s_lower = err_upper/s_upper (positive downward)
