@@ -138,10 +138,11 @@ def _plot_output(config: Config, ax):
         inclusive="left",
     )
 
-    if config.tracking_direction == "backward":
-        output_files = [output_path(date, config) for date in dates[:-1]]
-    else:
-        output_files = [output_path(date, config) for date in dates[1:]]
+    # Files are named after the last time that was calculated. That is the start of
+    # each period for backward tracking, and the end for forward tracking.
+    if config.tracking_direction == "forward":
+        dates = [*dates[1:], config.tracking_end_date]
+    output_files = [output_path(date, config) for date in dates]
 
     if not all([Path(file).exists() for file in output_files]):
         raise FileNotFoundError(f"Could not find all files: {output_files}.")
