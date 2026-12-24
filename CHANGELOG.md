@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 - Outdated reference figures in the tests ([#535](https://github.com/WAM2layers/WAM2layers/issues/535))
 - Precipitation and evaporation were left out of the calculation of the vertical flux. This changes the results slightly ([#539](https://github.com/WAM2layers/WAM2layers/issues/539))
+- With periodic boundaries, the vertical flux was not periodic. This changes the results of global runs slightly near the edge of the grid
 
 ## Release v3.3.1 (2026-03-20)
 
